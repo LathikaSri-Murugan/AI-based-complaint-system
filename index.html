@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Public Complaint Priority System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚨 AI Smart Public Complaint Priority System</h1>
+    <p class="subtitle">
+        Predict complaint priority using Artificial Intelligence
+    </p>
+
+    <form method="POST">
+
+        <textarea
+            name="complaint"
+            placeholder="Enter your complaint here..."
+            required>{{ complaint }}</textarea>
+
+        <button type="submit">
+            🔍 Predict Priority
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result
+        {% if prediction == 'High' %}
+            high
+        {% elif prediction == 'Medium' %}
+            medium
+        {% else %}
+            low
+        {% endif %}
+    ">
+
+        <h2>Prediction Result</h2>
+
+        {% if prediction == 'High' %}
+            <h1>🔴 HIGH PRIORITY</h1>
+
+        {% elif prediction == 'Medium' %}
+            <h1>🟡 MEDIUM PRIORITY</h1>
+
+        {% else %}
+            <h1>🟢 LOW PRIORITY</h1>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="dashboard">
+
+        <h2>📊 Complaint Dashboard</h2>
+
+        <div class="cards">
+
+            <div class="card total">
+                <h3>Total Complaints</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="card high-card">
+                <h3>🔴 High</h3>
+                <p>{{ high }}</p>
+            </div>
+
+            <div class="card medium-card">
+                <h3>🟡 Medium</h3>
+                <p>{{ medium }}</p>
+            </div>
+
+            <div class="card low-card">
+                <h3>🟢 Low</h3>
+                <p>{{ low }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
